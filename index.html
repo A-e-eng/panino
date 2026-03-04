@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FantastikBurger</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue: #0A1A4F;
+      --orange: #FF8A00;
+      --red: #E6001A;
+      --yellow: #FFD447;
+      --white: #FFFFFF;
+      --verde: #009246;
+      --bianco: #FFFFFF;
+      --rosso: #CE2B37;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: var(--blue);
+      overflow-x: hidden;
+    }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      background: radial-gradient(circle at center, #1a3fa3, #0A1A4F);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      text-align: center;
+      padding-top: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.15), transparent);
+      animation: glowMove 8s infinite linear;
+    }
+
+    @keyframes glowMove {
+      0% { transform: translate(-20%, -20%); }
+      50% { transform: translate(20%, 20%); }
+      100% { transform: translate(-20%, -20%); }
+    }
+
+    /* LOGO */
+    .logo {
+      width: 85vw;
+      max-width: 900px;
+      filter: drop-shadow(0 0 25px rgba(255,255,255,0.8));
+      margin-bottom: 20px;
+      z-index: 3;
+      position: relative;
+    }
+
+    /* FIAMME ANIMATE */
+    .flame {
+      position: absolute;
+      top: 50%;
+      width: 120px;
+      height: 220px;
+      transform: translateY(-50%);
+      background: radial-gradient(circle at 50% 80%, #ffea00 0%, #ff8a00 40%, #e60000 80%);
+      filter: blur(12px) brightness(1.4);
+      opacity: 0.85;
+      animation: flameMove 2.2s infinite ease-in-out alternate;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .flame-left {
+      left: 0;
+      transform: translate(-20%, -50%) scaleX(-1);
+    }
+
+    .flame-right {
+      right: 0;
+      transform: translate(20%, -50%);
+    }
+
+    @keyframes flameMove {
+      0% { transform: translateY(-50%) scale(1); opacity: 0.8; }
+      50% { transform: translateY(-52%) scale(1.1); opacity: 1; }
+      100% { transform: translateY(-48%) scale(0.95); opacity: 0.75; }
+    }
+
+    /* TRICOLORE */
+    .tricolore {
+      display: flex;
+      width: 100%;
+      height: 25px;
+      margin: 20px 0 40px 0;
+      box-shadow: 0 0 12px rgba(255,255,255,0.4);
+      z-index: 2;
+    }
+
+    .tricolore div { flex: 1; }
+    .tricolore .verde { background-color: var(--verde); }
+    .tricolore .bianco { background-color: var(--bianco); }
+    .tricolore .rosso { background-color: var(--rosso); }
+
+    /* PULSANTE MENU */
+    .btn-menu {
+      background: var(--orange);
+      color: var(--white);
+      padding: 20px 60px;
+      font-size: 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 0 25px var(--orange);
+      transition: 0.3s;
+      z-index: 2;
+    }
+
+    .btn-menu:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 40px var(--yellow);
+    }
+
+    /* MENU */
+    .menu-section {
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .menu-title {
+      color: var(--white);
+      font-size: 50px;
+      margin-bottom: 50px;
+      text-shadow: 0 0 10px var(--yellow);
+      font-family: 'Baloo 2', cursive;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      padding: 0 80px;
+    }
+
+    .card {
+      background: #0f1f5a;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 0 20px var(--orange);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 35px var(--yellow);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 15px;
+      transition: 0.3s;
+    }
+
+    .card:hover img {
+      transform: scale(1.08);
+    }
+
+    .card h3 {
+      color: var(--white);
+      margin-top: 15px;
+      font-size: 28px;
+      font-family: 'Baloo 2', cursive;
+    }
+
+    .price {
+      color: var(--red);
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    /* CHI SIAMO */
+    .chi-siamo {
+      padding: 120px 0;
+      background: #0d1a4a;
+      text-align: center;
+    }
+
+    .chi-siamo h2 {
+      color: var(--yellow);
+      font-size: 50px;
+      margin-bottom: 60px;
+      font-family: 'Baloo 2', cursive;
+    }
+
+    .chi-grid {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .chi-card {
+      width: 260px;
+      background: #13235c;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px var(--orange);
+      transition: 0.3s;
+    }
+
+    .chi-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 35px var(--yellow);
+    }
+
+    .chi-card img {
+      width: 90px;
+      margin-bottom: 20px;
+    }
+
+    .chi-card p {
+      color: var(--white);
+      font-size: 20px;
+    }
+
+    /* CONTATTI */
+    .contatti {
+      padding: 120px 0;
+      background: #081233;
+      text-align: center;
+    }
+
+    .contatti h2 {
+      color: var(--yellow);
+      font-size: 50px;
+      margin-bottom: 40px;
+      font-family: 'Baloo 2', cursive;
+    }
+
+    .contatti p {
+      color: var(--white);
+      font-size: 22px;
+      margin: 10px 0;
+    }
+
+    .contatti a {
+      color: var(--orange);
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .contatti a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background: #000;
+      color: var(--white);
+      text-align: center;
+      padding: 20px;
+      font-size: 18px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .logo {
+        width: 95vw;
+      }
+
+      .flame {
+        width: 70px;
+        height: 140px;
+        filter: blur(10px);
+      }
+
+      .btn-menu {
+        font-size: 26px;
+        padding: 16px 40px;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+        padding: 0 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="flame flame-left"></div>
+
+    <img src="logo-fantastik.jpg" class="logo" alt="FantastikBurger Logo">
+
+    <div class="flame flame-right"></div>
+
+    <div class="tricolore">
+      <div class="verde"></div>
+      <div class="bianco"></div>
+      <div class="rosso"></div>
+    </div>
+
+    <a href="#menu" class="btn-menu">MENÙ</a>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="menu-section">
+    <h2 class="menu-title">IL NOSTRO MENÙ</h2>
+
+    <div class="menu-grid">
+      <div class="card">
+        <img src="burger1.jpg" alt="">
+        <h3>Classic Burger</h3>
+        <p class="price">€7.90</p>
+      </div>
+
+      <div class="card">
+        <img src="burger2.jpg" alt="">
+        <h3>Cheese Explosion</h3>
+        <p class="price">€8.50</p>
+      </div>
+
+      <div class="card">
+        <img src="burger3.jpg" alt="">
+        <h3>Double King</h3>
+        <p class="price">€9.90</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHI SIAMO -->
+  <section class="chi-siamo">
+    <h2>CHI SIAMO</h2>
+
+    <div class="chi-grid">
+      <div class="chi-card">
+        <img src="icon-burger.png" alt="">
+        <p>Ingredienti freschi, qualità e passione in ogni panino.</p>
+      </div>
+
+      <div class="chi-card">
+        <img src="icon-fries.png" alt="">
+        <p>Stile moderno, energia street-food e gusto autentico.</p>
+      </div>
+
+      <div class="chi-card">
+        <img src="icon-scooter.png" alt="">
+        <p>Consegne rapide in tutta la zona, sempre caldi e perfetti.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATTI -->
+  <section class="contatti">
+    <h2>CONTATTI</h2>
+
+    <p>📍 Piazza Saragat, Adrano</p>
+<p>📞 <a href="tel:+393665011666">366 5011 666</a></p>   
+    <p>📱 <a href="https://wa.me/366 5011 666">WhatsApp: 366 5011 666</a></p>
+    <p>🕒 Aperto tutti i giorni (tranne mercoledì): 19:30 – 00:00 </p>
+<p>🚚 Delivery attivo</p>
+  </section>
+
+  <footer>
+    © 2026 FantastikBurger – Tutti i diritti riservati
+  </footer>
+
+</body>
+</html>
