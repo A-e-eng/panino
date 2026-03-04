@@ -65,37 +65,6 @@
       position: relative;
     }
 
-    /* FIAMME ANIMATE */
-    .flame {
-      position: absolute;
-      top: 50%;
-      width: 120px;
-      height: 220px;
-      transform: translateY(-50%);
-      background: radial-gradient(circle at 50% 80%, #ffea00 0%, #ff8a00 40%, #e60000 80%);
-      filter: blur(12px) brightness(1.4);
-      opacity: 0.85;
-      animation: flameMove 2.2s infinite ease-in-out alternate;
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .flame-left {
-      left: 0;
-      transform: translate(-20%, -50%) scaleX(-1);
-    }
-
-    .flame-right {
-      right: 0;
-      transform: translate(20%, -50%);
-    }
-
-    @keyframes flameMove {
-      0% { transform: translateY(-50%) scale(1); opacity: 0.8; }
-      50% { transform: translateY(-52%) scale(1.1); opacity: 1; }
-      100% { transform: translateY(-48%) scale(0.95); opacity: 0.75; }
-    }
-
     /* TRICOLORE */
     .tricolore {
       display: flex;
@@ -276,12 +245,6 @@
         width: 95vw;
       }
 
-      .flame {
-        width: 70px;
-        height: 140px;
-        filter: blur(10px);
-      }
-
       .btn-menu {
         font-size: 26px;
         padding: 16px 40px;
@@ -300,11 +263,7 @@
   <!-- HERO -->
   <section class="hero">
 
-    <div class="flame flame-left"></div>
-
     <img src="logo-fantastik.jpg" class="logo" alt="FantastikBurger Logo">
-
-    <div class="flame flame-right"></div>
 
     <div class="tricolore">
       <div class="verde"></div>
@@ -367,9 +326,9 @@
     <h2>CONTATTI</h2>
 
     <p>📍 Piazza Saragat, Adrano</p>
-<p>📞 <a href="tel:+393665011666">366 5011 666</a></p>   
+    <p>📞 <a href="tel:+393665011666">366 5011 666</a></p>
     <p>🕒 Aperto tutti i giorni (tranne mercoledì): 19:30 – 00:00 </p>
-<p>🚚 Delivery attivo</p>
+    <p>🚚 Delivery attivo</p>
   </section>
 
   <footer>
@@ -378,4 +337,3 @@
 
 </body>
 </html>
-
